@@ -94,3 +94,7 @@ qs ipc -p ~/osd call brightness up # same functions, except mute
 Blur strength is a KWin-wide setting: System Settings → Desktop Effects → Blur. A low value (around 4) keeps shapes behind the dial visible.
 
 Volume is capped at 100. The percentages use PipeWire's cubic scale, the same one KDE shows, so equal steps already follow a perceptual curve.
+
+## License
+
+[GPLv3](LICENSE)
