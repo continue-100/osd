@@ -3,7 +3,7 @@
 
 listen   take the keys, print a command per press or repeat, give them back on exit;
          relay the screen brightness ("level 0.25" and "label Name" out, "set 0.3" in)
-restore  give everything back to KDE and remove the autostart entry
+restore  give everything back to KDE and remove the autostart entry and launcher
 """
 import ctypes, os, signal, subprocess, sys
 from pathlib import Path
@@ -37,6 +37,7 @@ SCREEN_PATH = "/org/kde/ScreenBrightness"
 CONTEXT = "volume-osd"    # tags our own brightness changes, so they are not echoed
 COMPONENT = "volume-osd"
 AUTOSTART = Path.home() / ".config/autostart/volume-osd.desktop"
+LAUNCHER = Path.home() / ".local/share/applications/volume-osd.desktop"
 
 bus = None
 
@@ -76,6 +77,20 @@ def kde_popup(enabled):
                         "--key", entry, *value], check=True)
     for method in ("unloadModule", "loadModule"):    # reread the setting
         call("org.kde.kded6", "/kded", "org.kde.kded6", method, "(s)", "audioshortcutsservice")
+
+def write_entries():
+    here = Path(__file__).resolve().parent
+    entry = "[Desktop Entry]\nType=Application\nName=OSD\n"
+    # The pause lets the old listener hand the keys back before the new one takes them
+    restart = f"qs kill -p {here}; sleep 1; exec qs -p {here} -d"
+    for path, text in (
+        (AUTOSTART, f"Exec=qs -p {here} -d\nNoDisplay=true\n"),
+        (LAUNCHER, "Comment=Start or restart the volume and brightness OSD\n"
+                   f'Exec=sh -c "{restart}"\nIcon=audio-volume-high\n'
+                   "StartupNotify=false\nCategories=Utility;\n"),
+    ):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(entry + text)
 
 def find_screen():
     """Object path and properties of the built-in display, else the first one."""
@@ -138,10 +153,7 @@ def listen():
                  "(ius)", value, 1, CONTEXT)
         return bool(data)
 
-    desktop = ("[Desktop Entry]\nType=Application\nName=Volume OSD\n"
-               f"Exec=qs -p {Path(__file__).resolve().parent} -d\nNoDisplay=true\n")
-    AUTOSTART.parent.mkdir(parents=True, exist_ok=True)
-    AUTOSTART.write_text(desktop)
+    write_entries()
     kde_popup(False)
     take(VOLUME)
     if screen:
@@ -166,5 +178,6 @@ def restore():
     give_back()
     kde_popup(True)
     AUTOSTART.unlink(missing_ok=True)
+    LAUNCHER.unlink(missing_ok=True)
 
 {"listen": listen, "restore": restore}[sys.argv[1]]()

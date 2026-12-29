@@ -37,7 +37,7 @@ qs -p ~/osd -d      # start
 qs kill -p ~/osd    # stop
 ```
 
-The first start also adds `~/.config/autostart/volume-osd.desktop`, so the OSD starts at login.
+The first start also adds `~/.config/autostart/volume-osd.desktop`, so the OSD starts at login, and a **OSD** entry in the application launcher. Open that entry to bring the OSD back if it was killed, or to restart it if it is stuck.
 
 ## Controls
 
@@ -60,7 +60,7 @@ While running:
 Persistently:
 
 - Plasma's volume and mute popups are turned off (`VolumeOsd` and `MuteOsd` in `plasmaparc`).
-- The autostart entry above is created.
+- The autostart and application launcher entries above are created.
 
 To undo everything:
 
