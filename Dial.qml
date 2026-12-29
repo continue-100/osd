@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Shapes
-import "volume.js" as Volume
 
 // A scale that turns under a fixed marker at 3 o'clock. The circle passes
 // through the item's two left corners and reaches its right edge. Mirrored, it

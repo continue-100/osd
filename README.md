@@ -86,7 +86,7 @@ qs ipc -p ~/osd call brightness up # same functions, except mute
 |---|---|
 | Width | `implicitWidth` in `Osd.qml` |
 | Tint over the blur | `fillColor` in `Dial.qml` |
-| Step sizes | `stops` and `fineStops` in `volume.js` |
+| Step sizes | `stops` and `fineStops` in `Volume.qml` |
 | Hide delay | `hideTimer` in `Osd.qml` |
 | Lowest brightness | `dimmest` in `shell.qml` |
 | Scroll speed for long titles | `speed` in `Marquee.qml` |

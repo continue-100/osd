@@ -8,7 +8,7 @@ Volume and brightness OSD for KDE Plasma 6 / Wayland, written in Quickshell QML.
 - `Osd.qml`: one side's window, input, hiding, readout; `mirrored` puts it on the right
 - `Dial.qml`: disc, graduations, marker, zoom geometry
 - `Marquee.qml`: scrolling text line
-- `volume.js`: step lists and stepping
+- `Volume.qml`: step lists and stepping
 - `keys.py`: owns the volume and brightness keys over KDE's global shortcut D-Bus service; relays `org.kde.ScreenBrightness`
 
 ## Design decisions (from the user; keep unless asked)
@@ -43,7 +43,7 @@ There are no automated tests. Check changes by reading the log and looking at a 
 
 - Hot reload keeps the old window size. Restart after changing window geometry.
 - PipeWire volume in Quickshell is already cubic. Do not add another loudness curve.
-- Devices store volume imprecisely, so stop comparisons in `volume.js` need their 0.1 slack.
+- Devices store volume imprecisely, so stop comparisons in `Volume.qml` need their 0.1 slack.
 - Set brightness with flag 1, or Plasma shows its own popup too. Our changes carry a context string so they are not echoed back.
 - A newly added QML file can fail the hot reload ("is not a type"); touch `shell.qml` again.
 - Sink properties are only valid while bound by `PwObjectTracker`.
